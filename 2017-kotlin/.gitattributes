@@ -2,7 +2,7 @@
 *           text eol=lf
 
 # Preserve CRLF for Windows only files (realistically just gradlew.bat).
-*.bat       text eol=crlf
+*.bat       -text
 
 # Use more specific diff drivers for certain files.
 *.kt        text diff=kotlin
