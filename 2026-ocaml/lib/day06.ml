@@ -50,7 +50,7 @@ let distances (adj : (int * int list) list) (src : int) : int -> int =
 (* grid coordinates for every light, up to mirroring/rotation *)
 let embed (adj : (int * int list) list) : int -> int * int =
   let n = List.length adj in
-  let k = int_of_float (Float.round (sqrt (float_of_int n))) in
+  let k = Util.isqrt n in
   assert (k * k = n);
   let corners =
     List.filter_map
@@ -72,7 +72,7 @@ let embed (adj : (int * int list) list) : int -> int * int =
 let part1 (input : string) : string =
   let adj = parse input in
   let n = List.length adj in
-  let k = int_of_float (Float.round (sqrt (float_of_int n))) in
+  let k = Util.isqrt n in
   let pos = embed adj in
   match
     List.find_map
