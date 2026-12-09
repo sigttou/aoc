@@ -12,7 +12,7 @@ let counts (input : string) : (int * int) list =
 
 (* [cmp] sorts (count, id) pairs; take the ids of the first three. *)
 let product_of_extremes cmp input =
-  match counts input |> List.sort_uniq cmp |> List.take 3 |> List.map snd with
+  match counts input |> List.sort_uniq cmp |> Util.take 3 |> List.map snd with
   | [ a; b; c ] -> Printf.sprintf "%d" (a * b * c)
   | _ -> failwith "fewer than three distinct ids"
 
